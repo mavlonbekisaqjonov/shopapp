@@ -10,9 +10,15 @@ import org.springframework.data.jpa.repository.support.JpaEntityInformation
 import org.springframework.data.jpa.repository.support.SimpleJpaRepository
 import org.springframework.data.repository.NoRepositoryBean
 import org.springframework.data.repository.findByIdOrNull
+import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
 import uz.zero.shopapp.entity.BaseEntity
-
+import uz.zero.shopapp.entity.Category
+import uz.zero.shopapp.entity.Product
+import uz.zero.shopapp.entity.Transaction
+import uz.zero.shopapp.entity.TransactionItem
+import uz.zero.shopapp.entity.User
+import uz.zero.shopapp.entity.UserPaymentTransaction
 
 @NoRepositoryBean
 interface BaseRepository<T : BaseEntity> : JpaRepository<T, Long>, JpaSpecificationExecutor<T> {
@@ -24,7 +30,8 @@ interface BaseRepository<T : BaseEntity> : JpaRepository<T, Long>, JpaSpecificat
 }
 
 class BaseRepositoryImpl<T : BaseEntity>(
-    entityInformation: JpaEntityInformation<T, Long>, entityManager: EntityManager
+    entityInformation: JpaEntityInformation<T, Long>,
+    entityManager: EntityManager
 ) : SimpleJpaRepository<T, Long>(entityInformation, entityManager), BaseRepository<T> {
 
     val isNotDeletedSpecification = Specification<T> { root, _, cb ->
@@ -43,6 +50,35 @@ class BaseRepositoryImpl<T : BaseEntity>(
 
     override fun findAllNotDeleted(): List<T> = findAll(isNotDeletedSpecification)
     override fun findAllNotDeleted(pageable: Pageable): Page<T> = findAll(isNotDeletedSpecification, pageable)
-
     override fun trashList(ids: List<Long>): List<T?> = ids.map { trash(it) }
+}
+
+@Repository
+interface UserRepository : BaseRepository<User> {
+    fun existsUserByUsername(username: String): Boolean
+}
+
+@Repository
+interface CategoryRepository : BaseRepository<Category> {
+
+}
+
+@Repository
+interface ProductRepository : BaseRepository<Product> {
+
+}
+
+@Repository
+interface TransactionRepository : BaseRepository<Transaction> {
+
+}
+
+@Repository
+interface TransactionItemRepository : BaseRepository<TransactionItem> {
+
+}
+
+@Repository
+interface UserPaymentTransactionRepository : BaseRepository<UserPaymentTransaction> {
+
 }

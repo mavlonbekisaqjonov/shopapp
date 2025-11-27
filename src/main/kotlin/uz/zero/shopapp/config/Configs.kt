@@ -5,7 +5,6 @@ import jakarta.servlet.http.HttpServletResponse
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.support.ResourceBundleMessageSource
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing
 import org.springframework.web.servlet.AsyncHandlerInterceptor
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
@@ -38,9 +37,4 @@ class WebMvcConfig : WebMvcConfigurer {
             }
         })
     }
-}
-
-@EnableJpaAuditing //enables filling the base entity fields like @CreatedDate @LastModifiedDate but not @CreatedBy and @lastModifiedBy unless AuditAware is implemented
-class JpaAuditingConfig {
-
 }
