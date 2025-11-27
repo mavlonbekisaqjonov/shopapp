@@ -1,0 +1,1 @@
+// create interface with necessary methods and implement it for each service
